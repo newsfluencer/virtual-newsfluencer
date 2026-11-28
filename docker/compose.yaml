@@ -26,8 +26,6 @@ services:
   llm:
     image: ollama/ollama
     restart: unless-stopped
-    volumes:
-      - llm:/root/.ollama
     networks:
       - bridge-back
 
@@ -45,10 +43,9 @@ services:
       POSTGRES_PASSWORD: "${DB_PASSWORD}"
 
 volumes:
-  llm:
   database:
 
 networks:
   bridge-front:
   bridge-back:
-    # internal: true
+    internal: true
