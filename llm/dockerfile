@@ -1,0 +1,5 @@
+FROM ollama/ollama
+
+ARG LLM_MODEL
+
+RUN ollama serve & sleep 5 && ollama pull ${LLM_MODEL} && pkill ollama
