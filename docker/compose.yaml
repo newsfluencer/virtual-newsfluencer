@@ -24,7 +24,7 @@ services:
       - bridge-back
 
   llm:
-    image: ollama/ollama
+    image: ghcr.io/newsfluencer/nieuwsfluencer-llm:sha-2ec9767
     restart: unless-stopped
     networks:
       - bridge-back
