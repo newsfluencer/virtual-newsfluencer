@@ -1,2 +1,6 @@
 .DS_Store
 .idea/
+.env
+.env.backup
+.env.production
+Thumbs.db
