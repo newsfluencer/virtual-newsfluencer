@@ -10,7 +10,7 @@ name: Build frontend image
 
 on:
   push:
-    branches: [main]
+    branches: [main, "63-*"]
     paths:
       - "frontend/**"                        # only rebuild when the frontend changes
       - ".github/workflows/frontend-image.yml"
