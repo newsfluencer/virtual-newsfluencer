@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
-    })->create();
+    })->create()
     // One .env for the whole project, in the repository root (../.env).
     // In Docker there is no file there; values come from compose instead.
     ->useEnvironmentPath(dirname(__DIR__, 2));
