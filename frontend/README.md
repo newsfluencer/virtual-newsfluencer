@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Newsfluencer – front-end
 
-## Getting Started
+Mobiele web-app die nieuws op A2-niveau toont, voorleest, moeilijke woorden uitlegt en vragen over het bericht beantwoordt. Gebouwd met Next.js, React en TypeScript, als static export.
 
-First, run the development server:
+- Wat de app moet doen: functioneel ontwerp (FO)
+- Hoe hij gebouwd is: technisch ontwerp (TO) en de beslisdocumenten in [`docs/adr/`](docs/adr/)
+- Werkafspraken: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+
+## Vereisten
+
+| Programma | Versie |
+| --- | --- |
+| Node.js | 24 (LTS) |
+| npm | 11 of hoger |
+| Git | 2.45 of hoger |
+| Next.js | 16.4.6 |
+
+Aanbevolen extensies voor VS Code: ESLint, Prettier – Code formatter, axe Accessibility Linter.
+
+## Installatie
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/newsfluencer/virtual-newsfluencer.git
+cd virtual-newsfluencer
+git checkout frontend
+cd frontend
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Kopieer `.env.example` naar `.env.local` en vul de waarden in.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | Wat het doet |
+| --- | --- |
+| `npm run dev` | Start de ontwikkelserver op http://localhost:3000 |
+| `npm run build` | Maakt de static export in `out/` |
+| `npm run lint` | Controleert de code met ESLint |
 
-## Learn More
+## Mappenstructuur
 
-To learn more about Next.js, take a look at the following resources:
+```
+frontend/
+├── docs/adr/            Beslisdocumenten (ADR's)
+├── public/
+│   ├── icons/           App- en categoriepictogrammen
+│   └── images/          Newsfluencer-figuur
+└── src/
+    ├── app/             Alleen routes, pagina's en layouts
+    ├── components/      Weergave, gegroepeerd per functie
+    │   ├── ui/          Algemene onderdelen: knop, pop-up, pictogram, melding
+    │   ├── bericht/     Berichtkaart, bronvermelding, AI-melding, A2-tekst
+    │   ├── voorlezen/   Voorleesspeler (Client Component)
+    │   ├── woorduitleg/ Pop-up woorduitleg (Client Component)
+    │   ├── vragen/      Vraagvenster en vaste vervolgvragen (Client Component)
+    │   └── instellingen/ Pop-up instellingen (Client Component)
+    ├── hooks/           Logica: voorlezen, instellingen, vraag stellen
+    ├── context/         Gedeelde toestand, zoals de instellingen
+    ├── lib/
+    │   ├── api/         Ophalen van data bij de Laravel-API
+    │   ├── data/        Mockdata zolang de API niet klaar is
+    │   └── utils/       Kleine hulpfuncties
+    ├── types/           TypeScript-types: bericht, woord, antwoord, instellingen
+    └── styles/          tokens.css met kleuren en lettergroottes
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+De indeling volgt het MVC-principe:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Map | Rol |
+| --- | --- |
+| `types/`, `lib/api/`, `lib/data/` | Model: vorm van de data en het ophalen ervan |
+| `hooks/`, `context/` | Controller: gedrag en toestand, zonder opmaak |
+| `components/`, `app/` | View: tonen en invoer doorgeven |
 
-## Deploy on Vercel
+## Uitleveren
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`npm run build` maakt de map `out/`. Die bestaat alleen uit statische bestanden en wordt uitgeleverd door de nginx-container uit `docker/compose.yaml`.
