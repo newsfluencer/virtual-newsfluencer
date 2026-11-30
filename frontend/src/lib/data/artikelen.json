@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "title": "Nieuwe fietsenstalling bij het station is open",
+    "body": "Bij het station staat sinds vandaag een nieuwe fietsenstalling. Er is plek voor 2000 fietsen.<br />\n<br />\nDe eerste 24 uur is stallen gratis. Daarna betaal je een klein bedrag per dag.<br />\n<br />\nDe gemeente hoopt dat er zo minder fietsen op de stoep staan.",
+    "source_uri": "nos.nl",
+    "source_title": "NOS",
+    "image": null,
+    "published_at": "2026-11-30 09:00:00",
+    "created_at": "2026-11-30T09:05:00.000000Z",
+    "updated_at": "2026-11-30T09:05:00.000000Z"
+  },
+  {
+    "id": 2,
+    "title": "Weekend wordt koud en zonnig",
+    "body": "Het wordt dit weekend koud. 's Nachts kan het vriezen.<br />\n<br />\nOverdag schijnt vaak de zon. Het wordt ongeveer 4 graden.",
+    "source_uri": "nos.nl",
+    "source_title": "NOS",
+    "image": null,
+    "published_at": "2026-11-30 10:30:00",
+    "created_at": "2026-11-30T10:35:00.000000Z",
+    "updated_at": "2026-11-30T10:35:00.000000Z"
+  },
+  {
+    "id": 3,
+    "title": "Voetbalclub uit de regio wint beker",
+    "body": "De voetbalclub heeft gisteren de beker gewonnen. De finale eindigde in 2-1.<br />\n<br />\nDuizenden fans vierden het feest op het plein in het centrum.",
+    "source_uri": "nos.nl",
+    "source_title": "NOS",
+    "image": null,
+    "published_at": "2026-11-30 11:15:00",
+    "created_at": "2026-11-30T11:20:00.000000Z",
+    "updated_at": "2026-11-30T11:20:00.000000Z"
+  }
+]
