@@ -53,14 +53,19 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY --from=vendor /app/vendor ./vendor
 COPY . .
 
-# Build the class map and give Apache (user www-data) write access
-RUN composer dump-autoload --optimize --no-dev --classmap-authoritative \
-    && mkdir -p storage/app/public/articles storage/framework/cache storage/framework/sessions \
-               storage/framework/views storage/logs bootstrap/cache \
+# Create the folders Git doesn't store (see backend/.gitignore) BEFORE
+# dump-autoload: Laravel's package:discover needs bootstrap/cache to exist.
+# Then give Apache (user www-data) write access.
+RUN mkdir -p storage/app/public/articles storage/framework/cache storage/framework/sessions \
+             storage/framework/views storage/logs bootstrap/cache \
+    && composer dump-autoload --optimize --no-dev --classmap-authoritative \
     && chown -R www-data:www-data storage bootstrap/cache
 
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint
-RUN chmod +x /usr/local/bin/docker-entrypoint
+
+# Remove Windows line endings (CRLF) so the script also works when edited on Windows
+RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint \
+    && chmod +x /usr/local/bin/docker-entrypoint
 
 EXPOSE 8000
 
