@@ -1,0 +1,15 @@
+:root {
+  /* Kleuren (NFR-03) – vervang door de exacte waarden uit je ontwerp */
+  --kleur-achtergrond: #fffdf8; /* lichtgeel */
+  --kleur-tekst: #404040; /* donkergrijs, contrast ca. 12:1 */
+  --kleur-markering: rgb(255 255 73 /35%); /* moeilijke woorden */
+  --kleur-bediening: #595959; /* afspeelknoppen grijs, zie ontwerp */
+
+  /* Tekst */
+  --font-basis: var(--font-roboto), system-ui, sans-serif;
+  --lettergrootte-basis: 1.125rem; /* 18 px */
+  --regelhoogte: 1.6;
+
+  /* Aanraakdoelen (NFR-02) */
+  --aanraakdoel-min: 44px;
+}
