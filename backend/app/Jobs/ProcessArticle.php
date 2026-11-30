@@ -31,7 +31,7 @@ class ProcessArticle implements ShouldQueue
             'title' => $this->article['title'],
         ], [
             'body' => nl2br($this->article['body']),
-            'source_uri' => $this->article['source']['uri'],
+            'url' => $this->article['url'],
             'source_title' => $this->article['source']['title'],
             'image' => $this->processImage($this->article['image']),
             'published_at' => $this->article['dateTimePub'],
