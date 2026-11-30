@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProcessArticle implements ShouldQueue
 {
@@ -41,8 +42,13 @@ class ProcessArticle implements ShouldQueue
     public function processImage(string $uri): string
     {
         $imageContents = file_get_contents($uri);
-        $imageName = basename($uri);
 
-        return Storage::disk('article_images')->put($imageName, $imageContents);
+        $extension = pathinfo(parse_url($uri, PHP_URL_PATH), PATHINFO_EXTENSION) ?: 'jpg';
+
+        $imageName = Str::uuid()->toString() . '.' . $extension;
+
+        Storage::disk('article_images')->put($imageName, $imageContents);
+
+        return $imageName;
     }
 }
