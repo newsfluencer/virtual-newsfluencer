@@ -7,7 +7,7 @@ name: Build backend image
 
 on:
   push:
-    branches: [main, "63-*"]
+    branches: [main]
     paths:
       - "backend/**"                         # only rebuild when the backend changes
       - ".github/workflows/backend-image.yml"
