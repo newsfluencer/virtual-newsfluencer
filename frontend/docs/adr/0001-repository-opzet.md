@@ -47,11 +47,11 @@ Beslisdocumenten over de front-end staan in `frontend/docs/adr/`, werkafspraken 
 
 ## Alternatieven
 
-| Alternatief | Waarom niet |
-| --- | --- |
-| Aparte repositories voor front-end en backend | Gedeelde afspraken en de overdracht zijn dan over twee plekken verdeeld. Het team werkt al met één repository |
-| Front-end en backend in de hoofdmap van hun eigen branch, zonder eigen map | Samenvoegen in `main` geeft dan conflicten, bijvoorbeeld bij `package.json`, `.gitignore` en `README.md` |
-| Direct in `frontend` werken, zonder branch per issue | Geen review per functie en geen koppeling tussen code en issue of FR |
+| Alternatief                                                                | Waarom niet                                                                                                   |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Aparte repositories voor front-end en backend                              | Gedeelde afspraken en de overdracht zijn dan over twee plekken verdeeld. Het team werkt al met één repository |
+| Front-end en backend in de hoofdmap van hun eigen branch, zonder eigen map | Samenvoegen in `main` geeft dan conflicten, bijvoorbeeld bij `package.json`, `.gitignore` en `README.md`      |
+| Direct in `frontend` werken, zonder branch per issue                       | Geen review per functie en geen koppeling tussen code en issue of FR                                          |
 
 ## Gevolgen
 

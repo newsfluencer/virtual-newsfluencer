@@ -1,11 +1,11 @@
-import { haalBerichtenOp } from '@/lib/api/berichten'
+import { haalBerichtenOp } from "@/lib/api/berichten";
 
 /**
  * Tijdelijke testpagina voor stap 7: laat zien dat de berichten tijdens de build
  * worden opgehaald. Het echte nieuwsoverzicht (FR-01) volgt in stap 10.
  */
 export default async function Home() {
-  const berichten = await haalBerichtenOp()
+  const berichten = await haalBerichtenOp();
 
   return (
     <main>
@@ -21,5 +21,5 @@ export default async function Home() {
         ))}
       </ul>
     </main>
-  )
+  );
 }

@@ -8,12 +8,12 @@ Mobiele web-app die nieuws op A2-niveau toont, voorleest, moeilijke woorden uitl
 
 ## Vereisten
 
-| Programma | Versie |
-| --- | --- |
-| Node.js | 24 (LTS) |
-| npm | 11 of hoger |
-| Git | 2.45 of hoger |
-| Next.js | 16.4.6 |
+| Programma | Versie        |
+| --------- | ------------- |
+| Node.js   | 24 (LTS)      |
+| npm       | 11 of hoger   |
+| Git       | 2.45 of hoger |
+| Next.js   | 16.4.6        |
 
 Aanbevolen extensies voor VS Code: ESLint, Prettier – Code formatter, axe Accessibility Linter.
 
@@ -31,11 +31,16 @@ Kopieer `.env.example` naar `.env.local` en vul de waarden in.
 
 ## Scripts
 
-| Script | Wat het doet |
-| --- | --- |
-| `npm run dev` | Start de ontwikkelserver op http://localhost:3000 |
-| `npm run build` | Maakt de static export in `out/` |
-| `npm run lint` | Controleert de code met ESLint |
+| Script                 | Wat het doet                                            |
+| ---------------------- | ------------------------------------------------------- |
+| `npm run dev`          | Start de ontwikkelserver op http://localhost:3000       |
+| `npm run build`        | Maakt de static export in `out/`                        |
+| `npm run lint`         | Controleert de code met ESLint                          |
+| `npm run typecheck`    | Controleert de TypeScript-types                         |
+| `npm test`             | Draait de tests met Vitest en blijft wijzigingen volgen |
+| `npm test -- --run`    | Draait de tests één keer                                |
+| `npm run format`       | Zet alle bestanden in de opmaak van Prettier            |
+| `npm run format:check` | Controleert de opmaak zonder iets te wijzigen           |
 
 ## Mappenstructuur
 
@@ -66,11 +71,11 @@ frontend/
 
 De indeling volgt het MVC-principe:
 
-| Map | Rol |
-| --- | --- |
-| `types/`, `lib/api/`, `lib/data/` | Model: vorm van de data en het ophalen ervan |
-| `hooks/`, `context/` | Controller: gedrag en toestand, zonder opmaak |
-| `components/`, `app/` | View: tonen en invoer doorgeven |
+| Map                               | Rol                                           |
+| --------------------------------- | --------------------------------------------- |
+| `types/`, `lib/api/`, `lib/data/` | Model: vorm van de data en het ophalen ervan  |
+| `hooks/`, `context/`              | Controller: gedrag en toestand, zonder opmaak |
+| `components/`, `app/`             | View: tonen en invoer doorgeven               |
 
 ## Uitleveren
 

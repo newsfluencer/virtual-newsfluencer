@@ -4,16 +4,16 @@ Deze afspraken gelden voor de map `frontend/`. De achtergrond staat in [ADR 0001
 
 ## Branches
 
-| Branch | Doel |
-| --- | --- |
-| `main` | Werkende versie van het hele project. Alleen via een pull request vanuit `frontend` of `backend` |
-| `frontend` | Verzamelbranch voor de front-end |
-| `<issuenummer>-<omschrijving>` | Eén branch per issue, gemaakt vanuit `frontend` |
+| Branch                         | Doel                                                                                             |
+| ------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `main`                         | Werkende versie van het hele project. Alleen via een pull request vanuit `frontend` of `backend` |
+| `frontend`                     | Verzamelbranch voor de front-end                                                                 |
+| `<issuenummer>-<omschrijving>` | Eén branch per issue, gemaakt vanuit `frontend`                                                  |
 
 ### Werken aan een issue
 
 1. Maak een issue aan met het FR-nummer in de titel, bijvoorbeeld `FR-04 Voorlezen starten en pauzeren`.
-2. Klik in het issue onder *Development* op **Create a branch**. Kies bij *Change branch source* de branch **`frontend`** als basis.
+2. Klik in het issue onder _Development_ op **Create a branch**. Kies bij _Change branch source_ de branch **`frontend`** als basis.
 3. Haal de branch binnen in VS Code:
 
    ```bash
@@ -47,17 +47,17 @@ git push
 
 ## Naamgeving
 
-| Wat | Afspraak | Voorbeeld |
-| --- | --- | --- |
-| Domeinbegrippen | Nederlands, gelijk aan het FO | `Bericht`, `Woorduitleg`, `Vraagvenster` |
-| Technische mappen | Engels, zoals Next.js ze gebruikt | `components/`, `hooks/`, `lib/` |
-| Mappen per functie | kleine letters | `voorlezen/`, `woorduitleg/` |
-| Componenten | PascalCase | `Voorleesspeler.tsx` |
-| CSS per component | Zelfde naam + `.module.css` | `Voorleesspeler.module.css` |
-| Hooks | `use` + PascalCase | `useVoorlezen.ts` |
-| Types | PascalCase, in `src/types/` | `Bericht`, `Instellingen` |
-| URL's | kleine letters | `/bericht/[id]` |
-| Tests | Naam van het bestand + `.test.tsx`, met het TC-nummer in de beschrijving | `Voorleesspeler.test.tsx` → `TC-04` |
+| Wat                | Afspraak                                                                 | Voorbeeld                                |
+| ------------------ | ------------------------------------------------------------------------ | ---------------------------------------- |
+| Domeinbegrippen    | Nederlands, gelijk aan het FO                                            | `Bericht`, `Woorduitleg`, `Vraagvenster` |
+| Technische mappen  | Engels, zoals Next.js ze gebruikt                                        | `components/`, `hooks/`, `lib/`          |
+| Mappen per functie | kleine letters                                                           | `voorlezen/`, `woorduitleg/`             |
+| Componenten        | PascalCase                                                               | `Voorleesspeler.tsx`                     |
+| CSS per component  | Zelfde naam + `.module.css`                                              | `Voorleesspeler.module.css`              |
+| Hooks              | `use` + PascalCase                                                       | `useVoorlezen.ts`                        |
+| Types              | PascalCase, in `src/types/`                                              | `Bericht`, `Instellingen`                |
+| URL's              | kleine letters                                                           | `/bericht/[id]`                          |
+| Tests              | Naam van het bestand + `.test.tsx`, met het TC-nummer in de beschrijving | `Voorleesspeler.test.tsx` → `TC-04`      |
 
 Schrijf importpaden precies zoals de bestandsnaam, met dezelfde hoofdletters. Op Windows werkt `voorleesspeler` ook als het bestand `Voorleesspeler.tsx` heet, maar op de server (Linux) niet. Laat VS Code importpaden aanvullen.
 
@@ -79,12 +79,19 @@ Alle bestanden in `frontend/` gebruiken LF als regeleinde. Dat regelt `frontend/
 ## Voor je een pull request maakt
 
 ```bash
+npm run format
 npm run lint
 npm run typecheck
 npm test -- --run
 npm run build
 ```
 
-Alles moet slagen. De automatische controle op GitHub voert dezelfde stappen uit.
+Alles moet slagen. De automatische controle op GitHub voert dezelfde stappen uit, met `npm run format:check` in plaats van `npm run format`.
 
-> `typecheck` en `test` komen er in stap 8 van het stappenplan bij. Tot die tijd: `npm run lint` en `npm run build`.
+## Testen
+
+- Tests staan naast het bestand dat ze testen: `tekst.ts` → `tekst.test.ts`.
+- Zet het TC-nummer uit het FO in de beschrijving als de test bij een test case hoort, bijvoorbeeld `it("TC-04: pauzeert het voorlezen", ...)`.
+- `npm test` blijft draaien en test opnieuw bij elke wijziging. `npm test -- --run` test één keer en stopt.
+- Vitest leest `.env.local` niet. Tests van `src/lib/api/` gebruiken daardoor altijd de mockdata.
+- Vitest ondersteunt nog geen async Server Components. Test de logica daarom in `lib/` en `hooks/`, en de interactieve onderdelen als Client Component.
