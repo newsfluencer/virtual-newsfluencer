@@ -5,7 +5,7 @@ name: Build LLM image
 
 on:
   push:
-    branches: [main, "63-*"]
+    branches: [main]
     paths:
       - "llm/**"                         # only rebuild when the LLM folder changes
       - ".github/workflows/llm-image.yml"
