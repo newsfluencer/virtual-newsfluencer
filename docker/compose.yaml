@@ -24,10 +24,8 @@ services:
       - bridge-back
 
   llm:
-    image: ollama/ollama
+    image: ghcr.io/newsfluencer/nieuwsfluencer-llm:sha-2ec9767
     restart: unless-stopped
-    volumes:
-      - llm:/root/.ollama
     networks:
       - bridge-back
 
@@ -45,10 +43,9 @@ services:
       POSTGRES_PASSWORD: "${DB_PASSWORD}"
 
 volumes:
-  llm:
   database:
 
 networks:
   bridge-front:
   bridge-back:
-    # internal: true
+    internal: true
