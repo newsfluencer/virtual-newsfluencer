@@ -1,0 +1,18 @@
+{
+  "name": "Virtual Newsfluencer",
+  "dockerComposeFile": "compose.yaml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/virtual-newsfluencer",
+  "overrideCommand": false,
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [3000, 8000],
+  "portsAttributes": {
+    "3000": { "label": "Frontend" },
+    "8000": { "label": "Backend" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["openai.chatgpt", "dbaeumer.vscode-eslint"]
+    }
+  }
+}
