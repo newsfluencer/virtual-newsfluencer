@@ -18,11 +18,11 @@ Next.js draait met `output: 'export'`. `next build` maakt een map `out/` met gew
 
 Instellingen in `next.config.ts`:
 
-| Instelling | Waarom |
-| --- | --- |
-| `output: 'export'` | Statische bestanden in `out/` |
-| `images: { unoptimized: true }` | Beeldoptimalisatie van Next.js vraagt een server |
-| `trailingSlash: true` | `/bericht/123/` wordt `/bericht/123/index.html`, wat nginx zonder extra instellingen vindt |
+| Instelling                      | Waarom                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------ |
+| `output: 'export'`              | Statische bestanden in `out/`                                                              |
+| `images: { unoptimized: true }` | Beeldoptimalisatie van Next.js vraagt een server                                           |
+| `trailingSlash: true`           | `/bericht/123/` wordt `/bericht/123/index.html`, wat nginx zonder extra instellingen vindt |
 
 ### 2. CSS Modules
 
@@ -34,13 +34,13 @@ Roboto wordt geladen via `next/font`. Het lettertype wordt tijdens de build meeg
 
 ## Alternatieven
 
-| Alternatief | Waarom niet |
-| --- | --- |
-| SPA met React en Vite | Stuurt meer JavaScript mee; trager eerste laden op eenvoudige telefoons (zie adviesdocument) |
-| SSR met een Next.js-server | Vraagt een draaiende server; lastiger te hosten en over te dragen |
-| Tailwind CSS | Niemand in het team heeft er ervaring mee; extra leerwerk naast Server en Client Components |
-| Material UI | Alle componenten zijn Client Components, wat botst met de keuze voor weinig JavaScript; het standaarduiterlijk wijkt af van NFR-03 |
-| React Compiler en Cache Components (aangeboden door `create-next-app`) | Voegen voor een statische app weinig toe; Cache Components is bedoeld voor een app met een server |
+| Alternatief                                                            | Waarom niet                                                                                                                        |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| SPA met React en Vite                                                  | Stuurt meer JavaScript mee; trager eerste laden op eenvoudige telefoons (zie adviesdocument)                                       |
+| SSR met een Next.js-server                                             | Vraagt een draaiende server; lastiger te hosten en over te dragen                                                                  |
+| Tailwind CSS                                                           | Niemand in het team heeft er ervaring mee; extra leerwerk naast Server en Client Components                                        |
+| Material UI                                                            | Alle componenten zijn Client Components, wat botst met de keuze voor weinig JavaScript; het standaarduiterlijk wijkt af van NFR-03 |
+| React Compiler en Cache Components (aangeboden door `create-next-app`) | Voegen voor een statische app weinig toe; Cache Components is bedoeld voor een app met een server                                  |
 
 ## Gevolgen
 
@@ -51,8 +51,8 @@ Roboto wordt geladen via `next/font`. Het lettertype wordt tijdens de build meeg
 
 ## Bronnen
 
-Teisman-Hüsken, A. (2026). *Adviesdocument front-end architectuur Newsfluencer* (versie 0.2) [Ongepubliceerd projectdocument]. Fontys Hogeschool ICT.
+Teisman-Hüsken, A. (2026). _Adviesdocument front-end architectuur Newsfluencer_ (versie 0.2) [Ongepubliceerd projectdocument]. Fontys Hogeschool ICT.
 
-Vercel. (z.d.). *Static exports*. Next.js Docs. https://nextjs.org/docs/app/guides/static-exports
+Vercel. (z.d.). _Static exports_. Next.js Docs. https://nextjs.org/docs/app/guides/static-exports
 
-W3C. (2023). *Web Content Accessibility Guidelines (WCAG) 2.2*. https://www.w3.org/TR/WCAG22/
+W3C. (2023). _Web Content Accessibility Guidelines (WCAG) 2.2_. https://www.w3.org/TR/WCAG22/

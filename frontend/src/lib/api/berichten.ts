@@ -9,31 +9,31 @@
  * deze module de mockdata uit src/lib/data/. Zo werkt de build ook zonder backend,
  * bijvoorbeeld in de automatische controle op GitHub.
  */
-import type { ApiArtikel, ApiItem, ApiLijst } from '@/types/api'
-import type { Bericht } from '@/types/bericht'
-import { bodyNaarAlineas, naarIsoDatum } from '@/lib/utils/tekst'
-import mockArtikelen from '@/lib/data/artikelen.json'
+import type { ApiArtikel, ApiItem, ApiLijst } from "@/types/api";
+import type { Bericht } from "@/types/bericht";
+import { bodyNaarAlineas, naarIsoDatum } from "@/lib/utils/tekst";
+import mockArtikelen from "@/lib/data/artikelen.json";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL
-const API_KEY = process.env.API_ACCESS_KEY
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_KEY = process.env.API_ACCESS_KEY;
 
 function gebruiktMockdata(): boolean {
-  return !API_URL || !API_KEY
+  return !API_URL || !API_KEY;
 }
 
 async function apiGet<T>(pad: string): Promise<T> {
   const antwoord = await fetch(`${API_URL}${pad}`, {
     headers: {
-      'X-Api-Key': API_KEY ?? '',
-      Accept: 'application/json',
+      "X-Api-Key": API_KEY ?? "",
+      Accept: "application/json",
     },
-  })
+  });
 
   if (!antwoord.ok) {
-    throw new Error(`API-fout ${antwoord.status} bij ${pad}`)
+    throw new Error(`API-fout ${antwoord.status} bij ${pad}`);
   }
 
-  return antwoord.json() as Promise<T>
+  return antwoord.json() as Promise<T>;
 }
 
 /** Zet een artikel uit de API om naar een Bericht voor de front-end */
@@ -49,27 +49,27 @@ function naarBericht(artikel: ApiArtikel): Bericht {
     },
     gepubliceerdOp: naarIsoDatum(artikel.published_at),
     // Afbeelding pas gebruiken als de backend een geldig pad teruggeeft
-  }
+  };
 }
 
 /** Alle berichten, nieuwste eerst (FR-01) */
 export async function haalBerichtenOp(): Promise<Bericht[]> {
   const artikelen = gebruiktMockdata()
     ? (mockArtikelen as ApiArtikel[])
-    : (await apiGet<ApiLijst<ApiArtikel>>('/articles')).data
+    : (await apiGet<ApiLijst<ApiArtikel>>("/articles")).data;
 
   return artikelen
     .map(naarBericht)
-    .sort((a, b) => b.gepubliceerdOp.localeCompare(a.gepubliceerdOp))
+    .sort((a, b) => b.gepubliceerdOp.localeCompare(a.gepubliceerdOp));
 }
 
 /** Eén bericht op id (FR-02) */
 export async function haalBerichtOp(id: number): Promise<Bericht | undefined> {
   if (gebruiktMockdata()) {
-    const artikel = (mockArtikelen as ApiArtikel[]).find((a) => a.id === id)
-    return artikel ? naarBericht(artikel) : undefined
+    const artikel = (mockArtikelen as ApiArtikel[]).find((a) => a.id === id);
+    return artikel ? naarBericht(artikel) : undefined;
   }
 
-  const { data } = await apiGet<ApiItem<ApiArtikel>>(`/articles/${id}`)
-  return naarBericht(data)
+  const { data } = await apiGet<ApiItem<ApiArtikel>>(`/articles/${id}`);
+  return naarBericht(data);
 }
