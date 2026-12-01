@@ -18,16 +18,18 @@ if [ "$1" = "apache2-foreground" ]; then
     # public/storage -> storage/app/public (article images)
     php artisan storage:link --force >/dev/null 2>&1 || true
 
+    # Database is healthy thanks to depends_on in compose
+    if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
+        php artisan migrate --force
+    fi
+    
     # Cache config, routes and views; values come from the environment
+    php artisan optimize:clear
     php artisan optimize
 
     # Apache runs as www-data and must be able to write logs and caches
     chown -R www-data:www-data storage bootstrap/cache
 
-    # Database is healthy thanks to depends_on in compose
-    if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
-        php artisan migrate --force
-    fi
 fi
 
 # Hand over to the real command (Apache), so it gets the signals from Docker
