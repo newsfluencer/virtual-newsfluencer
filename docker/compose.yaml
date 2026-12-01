@@ -62,10 +62,8 @@ services:
       - bridge-back
 
   llm:
-    image: ollama/ollama
+    image: ghcr.io/newsfluencer/nieuwsfluencer-llm:sha-2ec9767
     restart: unless-stopped
-    volumes:
-      - llm:/root/.ollama
     networks:
       - bridge-back
 
@@ -87,14 +85,13 @@ services:
       retries: 10
 
 volumes:
-  llm:
   database:
   backend-storage:                      # new
 
 networks:
   bridge-front:
   bridge-back:
-    # internal: true
+    internal: true
 
 secrets:                                # new
   api_access_key:

@@ -1,0 +1,56 @@
+# .github/workflows/llm-image.yml
+# Builds the CPU-only LLM image (model baked in) and pushes it to GHCR.
+
+name: Build LLM image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "llm/**"                         # only rebuild when the LLM folder changes
+      - ".github/workflows/llm-image.yml"
+  workflow_dispatch:                     # "Run workflow" button in the Actions tab
+    inputs:
+      llm_model:
+        description: "Ollama model to bake in"
+        default: "gemma3:4b"
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  LLM_MODEL: ${{ inputs.llm_model || 'gemma3:4b' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Image name must be lowercase; this also creates the tags
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/nieuwsfluencer-llm
+          tags: |
+            type=raw,value=latest
+            type=sha
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./llm
+          file: ./llm/Dockerfile
+          push: true
+          build-args: |
+            LLM_MODEL=${{ env.LLM_MODEL }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
