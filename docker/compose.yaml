@@ -37,7 +37,7 @@ services:
       APP_NAME: "Newsfluencer App"
       APP_ENV: production               # forced here, whatever .env says
       APP_DEBUG: "false"
-      APP_KEY: "${APP_KEY}"
+      APP_KEY: "${APP_KEY:-}"
       APP_URL: "${APP_URL}"
       LOG_CHANNEL: stderr               # logs show up in `docker compose logs`
       API_ACCESS_KEY: "${API_ACCESS_KEY}"
@@ -54,6 +54,7 @@ services:
       SESSION_DRIVER: database
     volumes:
       - backend-storage:/var/www/html/storage   # article images survive restarts (FR-INF-04)
+      - ../.env:/run/host.env    
     depends_on:
       database:
         condition: service_healthy      # wait until Postgres accepts connections
