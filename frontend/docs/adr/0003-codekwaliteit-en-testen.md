@@ -34,3 +34,4 @@ Meerdere teamleden werken aan de front-end. De code moet leesbaar en overdraagba
 - Voor elke pull request: `format`, `lint`, `typecheck`, `test` en `build` moeten slagen (zie CONTRIBUTING.md).
 - Async Server Components kunnen nog niet met Vitest worden getest. Logica hoort daarom in `lib/` en `hooks/`, waar hij wel te testen is.
 - Issue aanmaken: ESLint 10 zodra `eslint-config-next` het ondersteunt.
+- De automatische controle staat in een eigen workflow (`.github/workflows/frontend-ci.yml`), los van `frontend-image.yml` van het infra-team. Besloten met Quintino (infra) op 02-12-2026: de ene controleert de code, de andere bouwt en publiceert het Docker-image.
