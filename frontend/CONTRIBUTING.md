@@ -72,8 +72,9 @@ Alle bestanden in `frontend/` gebruiken LF als regeleinde. Dat regelt `frontend/
 
 ## Omgevingsvariabelen
 
-- `frontend/.env.example` staat in Git en laat zien welke variabelen er zijn.
-- Kopieer het naar `frontend/.env.local` en vul daar de echte waarden in. `.env.local` gaat niet naar GitHub.
+- Het project heeft één env-bestand voor alles: `.env` in de hoofdmap van de repository. Het voorbeeld staat in `.example.env` (hoofdmap). `.env` gaat niet naar GitHub.
+- `next.config.ts` leest `../.env` in. Env-bestanden in `frontend/`, zoals `.env.local`, worden genegeerd.
+- Is `NEXT_PUBLIC_API_URL` leeg, dan gebruikt de app de mockdata uit `src/lib/data/`.
 - Alleen variabelen die met `NEXT_PUBLIC_` beginnen komen in de browser terecht. Zet geheimen, zoals `API_ACCESS_KEY`, nooit onder zo'n naam.
 
 ## Voor je een pull request maakt
@@ -86,7 +87,7 @@ npm test -- --run
 npm run build
 ```
 
-Alles moet slagen. De automatische controle op GitHub voert dezelfde stappen uit, met `npm run format:check` in plaats van `npm run format`.
+Alles moet slagen. De automatische controle op GitHub (`.github/workflows/frontend-ci.yml`) voert dezelfde stappen uit, met `npm run format:check` in plaats van `npm run format` en ESLint met `--max-warnings=0`: ook een waarschuwing laat de controle falen. Een pull request wordt pas samengevoegd als de controle groen is.
 
 ## Testen
 
