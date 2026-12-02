@@ -1,0 +1,61 @@
+# .github/workflows/frontend-image.yml
+# Builds the frontend (Next.js static export + nginx) image.
+# Pull request -> only build (check that the Dockerfile still works)
+# Push to main -> build and push to GHCR
+#
+# The backend is not reachable from GitHub, so the image is built with the
+# mock data from frontend/src/lib/data/.
+
+name: Build frontend image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"                        # only rebuild when the frontend changes
+      - ".github/workflows/frontend-image.yml"
+  pull_request:
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-image.yml"
+  workflow_dispatch:                         # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      # Pull requests only build, so they don't need to log in
+      - if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Image name must be lowercase; this also creates the tags
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/nieuwsfluencer-frontend
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          # Reuse layers from the previous run (much faster npm ci)
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,scope=frontend,mode=max

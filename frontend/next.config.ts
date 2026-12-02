@@ -1,3 +1,5 @@
+import path from "node:path";
+import { loadEnvConfig } from "@next/env";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
