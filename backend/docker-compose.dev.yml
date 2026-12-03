@@ -1,6 +1,6 @@
 # Local development only. Production containerization comes later.
 services:
-  app:
+  app: &app
     build:
       context: .
       dockerfile: Dockerfile.dev
@@ -26,6 +26,23 @@ services:
       postgres:
         condition: service_healthy
     command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+
+  worker:
+    <<: *app
+    ports: []
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--timeout=360"]
+    restart: unless-stopped
+    stop_grace_period: 380s
+
+  scheduler:
+    <<: *app
+    ports: []
+    command: ["php", "artisan", "schedule:work"]
+    restart: unless-stopped
+
+  llm:
+    image: ghcr.io/newsfluencer/nieuwsfluencer-llm:sha-2ec9767
+    restart: unless-stopped
 
   postgres:
     image: postgres:16-alpine

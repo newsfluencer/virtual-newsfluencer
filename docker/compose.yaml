@@ -26,7 +26,7 @@ services:
     networks:
       - bridge-front
 
-  backend:
+  backend: &backend
     build:                              # was: image: php:8.4-apache
       context: ../backend
     image: ghcr.io/newsfluencer/nieuwsfluencer-backend:${IMAGE_TAG:-latest}
@@ -41,8 +41,27 @@ services:
       APP_URL: "${APP_URL}"
       LOG_CHANNEL: stderr               # logs show up in `docker compose logs`
       API_ACCESS_KEY: "${API_ACCESS_KEY}"
-      NEWS_BASE_URL: "${NEWS_BASE_URL}"
+      ADMIN_ACCESS_KEY: "${ADMIN_ACCESS_KEY}"
+      NEWS_BASE_URL: "${NEWS_BASE_URL:-https://newsapi.org/v2}"
       NEWS_API_KEY: "${NEWS_API_KEY}"
+      NEWS_QUERY: "${NEWS_QUERY:-Nederland}"
+      NEWS_LANGUAGE: "${NEWS_LANGUAGE:-nl}"
+      NEWS_PAGE_SIZE: "${NEWS_PAGE_SIZE:-10}"
+      NEWS_MAX_PAGES: "${NEWS_MAX_PAGES:-1}"
+      NEWS_DELAY_HOURS: "${NEWS_DELAY_HOURS:-24}"
+      NEWS_LOOKBACK_HOURS: "${NEWS_LOOKBACK_HOURS:-48}"
+      NEWS_SCHEDULE: "${NEWS_SCHEDULE:-0 8,18 * * *}"
+      NEWS_TIMEZONE: "${NEWS_TIMEZONE:-Europe/Amsterdam}"
+      LLM_BASE_URL: "${LLM_BASE_URL:-http://llm:11434}"
+      LLM_MODEL: "${LLM_MODEL:-gemma3:4b}"
+      LLM_THREADS: "${LLM_THREADS:-4}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-ollama}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-}"
+      FONTYS_LLM_BASE_URL: "${FONTYS_LLM_BASE_URL:-}"
+      FONTYS_LLM_API_KEY: "${FONTYS_LLM_API_KEY:-}"
+      FONTYS_LLM_MODEL: "${FONTYS_LLM_MODEL:-}"
+      DB_QUEUE_RETRY_AFTER: "${DB_QUEUE_RETRY_AFTER:-420}"
       DB_CONNECTION: pgsql
       DB_HOST: "${DB_HOST}"
       DB_PORT: "${DB_PORT}"
@@ -60,6 +79,27 @@ services:
     networks:
       - bridge-front
       - bridge-back
+
+  worker:
+    <<: *backend
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--timeout=360"]
+    healthcheck:
+      disable: true
+    stop_grace_period: 380s
+    depends_on:
+      backend:
+        condition: service_healthy
+      llm:
+        condition: service_started
+
+  scheduler:
+    <<: *backend
+    command: ["php", "artisan", "schedule:work"]
+    healthcheck:
+      disable: true
+    depends_on:
+      backend:
+        condition: service_healthy
 
   llm:
     image: ghcr.io/newsfluencer/nieuwsfluencer-llm:sha-2ec9767

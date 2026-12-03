@@ -1,6 +1,6 @@
 name: virtual-newsfluencer-dev
 services:
-  workspace:
+  workspace: &workspace
     image: virtual-newsfluencer-dev-workspace:local
     working_dir: /workspaces/virtual-newsfluencer
     command: ["bash", ".devcontainer/start.sh"]
@@ -25,6 +25,17 @@ services:
     depends_on:
       database:
         condition: service_healthy
+  worker:
+    <<: *workspace
+    command: ["php", "backend/artisan", "queue:work", "--sleep=3", "--tries=3", "--timeout=360"]
+    ports: []
+    restart: unless-stopped
+    stop_grace_period: 380s
+  scheduler:
+    <<: *workspace
+    command: ["php", "backend/artisan", "schedule:work"]
+    ports: []
+    restart: unless-stopped
   database:
     image: postgres:17-alpine
     environment:
