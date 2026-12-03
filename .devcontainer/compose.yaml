@@ -1,0 +1,63 @@
+name: virtual-newsfluencer-dev
+services:
+  workspace:
+    image: virtual-newsfluencer-dev-workspace:local
+    working_dir: /workspaces/virtual-newsfluencer
+    command: ["bash", ".devcontainer/start.sh"]
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: database
+      DB_PORT: "5432"
+      DB_DATABASE: newsfluencer
+      DB_USERNAME: newsfluencer
+      DB_PASSWORD: local-dev-password
+      APP_URL: http://localhost:8000
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: database
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ..:/workspaces/virtual-newsfluencer:cached
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      database:
+        condition: service_healthy
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: newsfluencer
+      POSTGRES_USER: newsfluencer
+      POSTGRES_PASSWORD: local-dev-password
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U newsfluencer -d newsfluencer"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  llm:
+    image: alpine/ollama:latest
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: local-admin-password
+    ports:
+      - "127.0.0.1:5050:80"
+    volumes:
+      - pgadmin:/var/lib/pgadmin
+      - ./pgadmin-servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      database:
+        condition: service_healthy
+volumes:
+  database:
+  pgadmin:
+  ollama:

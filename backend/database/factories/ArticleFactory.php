@@ -20,7 +20,7 @@ class ArticleFactory extends Factory
         return [
             'title' => $this->faker->sentence(),
             'body' => $this->faker->paragraphs(5, true),
-            'source_uri' => $this->faker->url(),
+            'url' => $this->faker->url(),
             'source_title' => $this->faker->company(),
             'image' => $this->faker->imageUrl(),
             'published_at' => $this->faker->date(),
