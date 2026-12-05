@@ -2,12 +2,14 @@
 
 namespace App\Jobs;
 
+use App\Facades\ArticleSimplifier;
 use App\Models\Article;
-use Carbon\Carbon;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Throwable;
 
 class ProcessArticle implements ShouldQueue
 {
@@ -24,21 +26,32 @@ class ProcessArticle implements ShouldQueue
     }
 
     /**
-     * Execute the job.
+     * @return void
+     * @throws Throwable
      */
     public function handle(): void
     {
-        Article::updateOrCreate([
-            'title' => $this->article['title'],
-        ], [
-            'body' => nl2br($this->article['body']),
-            'url' => $this->article['url'],
-            'source_title' => $this->article['source']['title'],
-            'image' => $this->processImage($this->article['image']),
-            'published_at' => $this->article['dateTimePub'],
-        ]);
+        // Start a transaction so if one process fails, it doesn't insert anything into the database.
+        DB::transaction(function () {
+            $article = Article::updateOrCreate(
+                ['title' => $this->article['title']],
+                [
+                    'body' => nl2br($this->article['body']),
+                    'url' => $this->article['url'],
+                    'source_title' => $this->article['source']['title'],
+                    'image' => $this->processImage($this->article['image']),
+                    'published_at' => $this->article['dateTimePub'],
+                ]
+            );
+
+            ArticleSimplifier::run($article);
+        });
     }
 
+    /**
+     * @param string $uri
+     * @return string
+     */
     public function processImage(string $uri): string
     {
         $imageContents = file_get_contents($uri);
