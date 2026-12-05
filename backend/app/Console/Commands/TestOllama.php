@@ -2,12 +2,13 @@
 
 namespace App\Console\Commands;
 
-use Cloudstudio\Ollama\Facades\Ollama;
+use App\Facades\ArticleSimplifier;
+use App\Models\Article;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
-#[Signature('test:ollama')]
+#[Signature('test:ollama {article_id}')]
 #[Description('Command description')]
 class TestOllama extends Command
 {
@@ -16,10 +17,10 @@ class TestOllama extends Command
      */
     public function handle()
     {
-        $response = Ollama::agent('You are a helpful assistant.')
-            ->prompt('Explain quantum computing in simple terms')
-            ->ask();
+        $article = Article::find($this->argument('article_id'));
 
-        $this->line($response['response']);
+        ArticleSimplifier::run($article);
+
+        $this->line($article->title, $article->body);
     }
 }
