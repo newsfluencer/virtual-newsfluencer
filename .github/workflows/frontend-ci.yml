@@ -1,0 +1,66 @@
+# .github/workflows/frontend-ci.yml
+# Controleert de front-end bij elke pull request en push naar frontend of main:
+# opmaak, linting, types, unittests en de static export.
+#
+# De backend is vanaf GitHub niet bereikbaar, dus de build gebruikt de mockdata
+# uit frontend/src/lib/data/ (zie frontend/src/lib/api/berichten.ts).
+# Het bouwen van het Docker-image doet frontend-image.yml.
+
+name: Frontend CI
+
+on:
+  push:
+    branches: [frontend, main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-ci.yml"
+  pull_request:
+    branches: [frontend, main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-ci.yml"
+  workflow_dispatch: # knop "Run workflow" op het tabblad Actions
+
+permissions:
+  contents: read
+
+# Een nieuwe push stopt een controle die nog loopt voor dezelfde branch
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controle:
+    name: Controle front-end
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Pakketten installeren
+        run: npm ci
+
+      - name: Opmaak (Prettier)
+        run: npm run format:check
+
+      - name: Linting (ESLint)
+        run: npm run lint -- --max-warnings=0
+
+      - name: Types (TypeScript)
+        run: npm run typecheck
+
+      - name: Unittests (Vitest)
+        run: npm test -- --run
+
+      - name: Static export (next build)
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
