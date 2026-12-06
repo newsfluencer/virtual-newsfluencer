@@ -19,7 +19,7 @@ export default function BerichtKaart({ bericht }: Props) {
         <Link href={`/bericht/${bericht.id}/`}>{bericht.titel}</Link>
       </h2>
       <p className={styles.info}>
-        {bericht.bron.naam} . {datum}
+        {bericht.bron.naam} · {datum}
       </p>
     </article>
   );
