@@ -6,6 +6,7 @@ import Kopbalk from "@/components/ui/Kopbalk";
 import { haalBerichtenOp, haalBerichtOp } from "@/lib/api/berichten";
 import { fotoVan } from "@/lib/utils/afbeelding";
 import styles from "./page.module.css";
+import Voorleesspeler from "@/components/voorlezen/Voorleesspeler";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -53,6 +54,7 @@ export default async function BerichtPagina({ params }: Props) {
         ))}
         <BronVermelding bron={bericht.bron} />
       </div>
+      <Voorleesspeler tekst={[bericht.titel, ...tekst]} />
     </main>
   );
 }
