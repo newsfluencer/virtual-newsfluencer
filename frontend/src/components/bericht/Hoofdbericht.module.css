@@ -27,6 +27,6 @@
 }
 
 .link:focus-visible {
-  outline: 2rem solid var(--kleur-accent);
-  outline-offset: -2rem;
+  outline: 0.2rem solid var(--kleur-accent);
+  outline-offset: -0.2rem;
 }
