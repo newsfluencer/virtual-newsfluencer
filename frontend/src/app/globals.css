@@ -14,3 +14,13 @@ body {
   font-size: var(--lettergrootte-basis);
   line-height: var(--regelhoogte);
 }
+
+/* Verborgen op het scherm, wel voorgelezen door schermlezers */
+.visueel-verborgen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
