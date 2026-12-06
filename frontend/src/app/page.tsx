@@ -1,9 +1,7 @@
 import { haalBerichtenOp } from "@/lib/api/berichten";
+import BerichtKaart from "@/components/bericht/BerichtKaart";
 
-/**
- * Tijdelijke testpagina voor stap 7: laat zien dat de berichten tijdens de build
- * worden opgehaald. Het echte nieuwsoverzicht (FR-01) volgt in stap 10.
- */
+/** Nieuwsoverzicht: de nieuwste berichten bovenaan (FR-01) */
 export default async function Home() {
   const berichten = await haalBerichtenOp();
 
@@ -12,14 +10,9 @@ export default async function Home() {
       <h1>Newsfluencer</h1>
       <p>Nieuws in makkelijke taal.</p>
 
-      <h2>Berichten ({berichten.length})</h2>
-      <ul>
-        {berichten.map((bericht) => (
-          <li key={bericht.id}>
-            {bericht.titel} – {bericht.bron.naam}
-          </li>
-        ))}
-      </ul>
+      {berichten.map((bericht) => (
+        <BerichtKaart key={bericht.id} bericht={bericht} />
+      ))}
     </main>
   );
 }
