@@ -26,7 +26,15 @@
   background: linear-gradient(transparent, rgb(0 0 0 / 75%));
 }
 
+/* De algemene focusrand valt hier onder de foto, daarom een laag erbovenop */
 .link:focus-visible {
-  outline: 0.2rem solid var(--kleur-accent);
-  outline-offset: -0.2rem;
+  outline: none;
+}
+
+.link:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--kleur-accent);
+  pointer-events: none;
 }
