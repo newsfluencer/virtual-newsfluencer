@@ -1,3 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: database-data
+  namespace: newsfluencer
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -35,3 +47,12 @@ spec:
             secretKeyRef:
               name: newsfluencer-env
               key: DB_DATABASE
+        volumeMounts:
+        - name: database
+          mountPath: /var/lib/postgresql/data
+      volumes:
+      - name: database
+        persistentVolumeClaim:
+          claimName: database-data
+---
+
