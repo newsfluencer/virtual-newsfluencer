@@ -1,0 +1,21 @@
+.kopbalk {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+}
+
+.knop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--aanraakdoel-min);
+  min-height: var(--aanraakdoel-min);
+  color: var(--kleur-bediening);
+  font-size: 1.75rem;
+  text-decoration: none;
+}
+
+.knop:focus-visible {
+  outline: 3px solid var(--kleur-accent);
+  outline-offset: 2px;
+}
