@@ -7,6 +7,7 @@ use Cloudstudio\Ollama\Facades\Ollama;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Support\Facades\File;
 use JsonException;
+use RuntimeException;
 
 class ArticleSimplifier
 {
@@ -57,11 +58,17 @@ class ArticleSimplifier
             ->options([
                 'temperature' => 0.2,
                 'num_predict' => 6000,
+                'num_ctx' => 32768,
             ])
+            ->think(false)
             ->ask();
 
+        if (! empty($response['error'])) {
+            throw new RuntimeException($response['error']);
+        }
+
         $result = json_decode(
-            $response['response'],
+            preg_replace('/[\x00-\x1F]+/', ' ', $response['response'] ?? ''),
             true,
             512,
             JSON_THROW_ON_ERROR
