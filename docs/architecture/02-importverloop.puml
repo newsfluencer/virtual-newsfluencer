@@ -1,0 +1,71 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 18
+skinparam sequenceLifeLineBorderColor #A5B5C4
+skinparam sequenceParticipantBackgroundColor #EFF5FA
+skinparam sequenceGroupBackgroundColor #F7FAFC
+title Van handmatige import naar opgeslagen A2-versie
+
+actor Beheerder as admin
+boundary "Adminpanel" as panel
+control "Admin API / WorkerRuns" as api
+database "PostgreSQL\ngegevens + queue" as db
+control "Queue worker" as worker
+participant "NewsAPI.org" as news
+participant "Gekozen LLM\nvia SimplifyArticle" as llm
+
+admin -> panel : Kies aantal, provider, model en prompt
+panel -> api : POST /api/admin/worker/runs\nX-Admin-Key
+api -> api : Valideer invoer en voorkom overlap
+api -> db : Sla run en exacte prompt op
+api -> db : Plaats FetchArticles(runId) in jobs
+api --> panel : HTTP 202 + runId
+note over panel,api
+Het panel vraagt elke 3 seconden de voortgang op.
+Dit staat los van de achtergrondverwerking.
+end note
+
+worker -> db : Haal FetchArticles op; status = fetching
+worker -> news : Vraag maximaal het gekozen aantal op
+news --> worker : Titel, bron, URL en nieuwsfragment
+worker -> db : Sla run-items op; markeer ongeldige items als skipped
+worker -> db : Plaats ProcessArticle per geldig item in jobs
+
+loop Elk geldig run-item
+    worker -> db : Haal job op; sla originele tekst op via URL-hash
+    alt A2 bestaat en opnieuw vertalen is uit
+        worker -> db : Kopieer bestaande versie naar run-item; skipped
+    else Nieuwe vertaling of opnieuw vertalen
+        worker -> db : Status = translating
+        worker -> llm : Bron + vastgelegde systeemprompt + model
+        alt Geldig JSON-antwoord met titel en tekst
+            llm --> worker : title + body
+            worker -> worker : Controleer antwoord en meet LLM-tijd
+            worker -> db : Sla huidige A2-versie en run-snapshot op\nprovider, model en duur; completed
+        else Fout of onvolledig antwoord
+            llm --> worker : Fout / onvolledig resultaat
+            worker -> db : Bewaar gemeten tijd; status = retrying
+            note over worker,db
+Maximaal 3 pogingen, met wachttijden van 60 en 300 s.
+Na uitputting: item = failed.
+De oorspronkelijke tekst blijft bewaard.
+end note
+        end
+    end
+    worker -> db : Werk runstatus bij op basis van alle items
+end
+panel -> api : GET /api/admin/worker?run_id=...
+api -> db : Lees run, items, tijden en worker-signalen
+api --> panel : Voortgang + opgeslagen versies
+panel --> admin : Toon resultaat en prompt van de run
+
+note over api,worker
+De scheduler start dezelfde verwerking via de CLI.
+Daarvoor is geen browser of adminsessie nodig.
+end note
+@enduml

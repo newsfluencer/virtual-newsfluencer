@@ -18,6 +18,15 @@ server {
         proxy_read_timeout 300s;
     }
 
+    # The admin panel is served by Laravel, separate from the Next.js app.
+    # This prefix also forwards its /admin-assets/ CSS and JavaScript.
+    location /admin {
+        proxy_pass ${BACKEND_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        add_header Cache-Control "no-store" always;
+    }
+
     # Article images stored by Laravel (storage/app/public)
     location /storage/ {
         proxy_pass ${BACKEND_URL};

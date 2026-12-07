@@ -1,0 +1,58 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam ArrowColor #52677B
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam rectangleBackgroundColor #EFF5FA
+skinparam databaseBackgroundColor #EAF4EF
+skinparam cloudBackgroundColor #FFF5E5
+left to right direction
+title Virtual Newsfluencer - architectuuroverzicht
+
+actor "Lezer" as reader
+actor "Beheerder" as admin
+rectangle "Virtual Newsfluencer" {
+    component "Next.js-webapp\nStatische basispagina" as frontend
+    package "Laravel-codebase" {
+        component "Adminpanel\nBlade + JavaScript\n/admin" as panel
+        component "HTTP API\nArtikelen en beheer" as api
+        component "Queue worker\nFetchArticles + ProcessArticle" as worker
+        component "Scheduler\nprocess:articles --queued" as scheduler
+        component "LLM-koppeling\nSimplifyArticle + LlmProviders" as adapter
+    }
+    database "PostgreSQL\nArtikelen, A2-versies, runs,\nproviderinstellingen en jobs" as db
+    component "Ollama\nLokaal taalmodel" as ollama
+}
+cloud "NewsAPI.org\nNieuwsfragmenten" as news
+cloud "Google Gemini\nOptionele provider" as gemini
+cloud "Fontys LLM\nOpenAI-compatible API\nOptionele provider" as fontys
+
+reader --> frontend : opent webpagina
+admin --> panel : beheert import en LLM
+panel --> api : X-Admin-Key\nstart run; poll elke 3 s
+api --> db : lees / schrijf\nplaats fetch-job
+scheduler --> db : maak run\nplaats fetch-job
+worker --> db : lees jobs; sla bron,\nA2 en voortgang op
+worker --> news : GET /v2/everything
+worker --> adapter : vertaal tekst
+api --> adapter : vraag modellen op
+adapter --> ollama : HTTP
+adapter --> gemini : HTTPS
+adapter --> fontys : HTTPS
+
+note bottom of frontend
+De Next.js-pagina toont nu alleen de basis.
+De koppeling met de artikel-API en het
+lezen van A2-artikelen is nog niet gebouwd.
+end note
+note bottom of db
+Queue worker en scheduler gebruiken dezelfde
+Laravel-code als de HTTP API, maar draaien
+als aparte processen. De queue staat in PostgreSQL.
+end note
+@enduml

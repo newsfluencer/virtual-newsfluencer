@@ -1,0 +1,78 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam linetype ortho
+skinparam entityBackgroundColor #EFF5FA
+skinparam entityBorderColor #52677B
+hide circle
+title Kerngegevens van de import en vertaling
+
+entity articles {
+    * id : bigint <<PK>>
+    --
+    source_url_hash : string <<unique, nullable>>
+    title / body : originele tekst
+    url / source_title / published_at
+    original_payload : JSON
+    a2_title / a2_body : huidige A2-versie
+    simplified_at : datetime
+    translation_provider / translation_model
+    translation_duration_ms
+}
+entity worker_runs {
+    * id : bigint <<PK>>
+    --
+    source : manual / scheduled
+    requested_count / fetched_count
+    status / error
+    provider / model
+    prompt : eigen instructies
+    system_prompt : volledige opgeslagen prompt
+    retranslate : boolean
+    started_at / fetched_at / finished_at
+}
+entity worker_run_articles {
+    * id : bigint <<PK>>
+    --
+    * worker_run_id : bigint <<FK>>
+    article_id : bigint <<FK, nullable>>
+    source_url_hash / title
+    payload : JSON
+    status / attempts / message
+    translation_started_at
+    translation_duration_ms : alle pogingen
+    last_translation_duration_ms
+    a2_title / a2_body : snapshot voor deze run
+    a2_provider / a2_model / a2_duration_ms
+    started_at / finished_at
+    --
+    unique(worker_run_id, source_url_hash)
+}
+entity llm_providers {
+    * id : bigint <<PK>>
+    --
+    * slug : ollama / gemini / fontys <<unique>>
+    base_url / model
+    prompt : standaardinstructies
+    api_key : versleutelde tekst
+}
+
+worker_runs ||--o{ worker_run_articles : bevat
+articles |o--o{ worker_run_articles : verwijst naar
+llm_providers .. worker_runs : providernaam; geen foreign key
+
+note bottom of articles
+Eén artikel bevat de originele tekst en de huidige A2-versie.
+Eerdere run-items bewaren hun eigen A2-snapshot.
+Oude gegevens kunnen lege tijd- of promptvelden hebben.
+end note
+note bottom of llm_providers
+De API geeft alleen terug of een sleutel is ingesteld.
+De sleutel zelf gaat niet naar het panel of de job-payload.
+Een run legt model en prompt vast; de worker haalt de
+actuele providersleutel op tijdens de uitvoering.
+end note
+@enduml

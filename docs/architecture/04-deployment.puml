@@ -1,0 +1,61 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam nodeBackgroundColor #F5F8FB
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+left to right direction
+title Productieconfiguratie in docker/compose.yaml
+
+actor "Browser\nlezer / beheerder" as browser
+cloud "Externe API's\nNewsAPI, Gemini, Fontys" as external
+node "Docker Compose-host" {
+    node "frontend-container\nbridge-front" as web {
+        component "Nginx\nStatische Next.js-export\nReverse proxy voor Laravel" as nginx
+    }
+    node "backend-container\nbridge-front + bridge-back" as backend {
+        component "Apache + Laravel\nAdminpanel en API" as api
+    }
+    node "scheduler-container\nbridge-front + bridge-back" as scheduler {
+        component "Laravel CLI\nschedule:work" as schedule
+    }
+    node "worker-container\nbridge-front + bridge-back" as worker {
+        component "Laravel CLI\nqueue:work" as queue
+    }
+    node "database-container\nbridge-back" as database {
+        database "PostgreSQL 17" as pg
+    }
+    node "llm-container\nbridge-back" as llm {
+        component Ollama as model
+    }
+    artifact "Volumes\ndatabase / backend-storage" as volumes
+}
+
+browser --> nginx : gepubliceerde frontend-poort
+nginx --> api : /api/*, /admin*, /storage/*
+api --> pg : artikelen, runs en instellingen
+schedule --> pg : run en fetch-job
+queue --> pg : jobs, bron, A2 en status
+queue --> model : HTTP :11434
+api --> model : modellenlijst
+queue --> external : uitgaande API-verzoeken
+api --> external : modellenlijsten
+pg --> volumes : databasegegevens
+api --> volumes : gedeelde Laravel-opslag
+queue --> volumes : gedeelde Laravel-opslag
+schedule --> volumes : gedeelde Laravel-opslag
+
+note bottom of backend
+Backend, worker en scheduler gebruiken hetzelfde image.
+Er zijn geen hostpoorten voor deze drie containers.
+end note
+note bottom of database
+bridge-back is een intern netwerk.
+Database en Ollama publiceren in deze configuratie
+geen hostpoorten.
+end note
+@enduml
