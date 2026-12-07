@@ -37,6 +37,8 @@ class ProcessArticle implements ShouldQueue
                 ['title' => $this->article['title']],
                 [
                     'body' => nl2br($this->article['body']),
+                    'original_title' => $this->article['title'],
+                    'original_body' => $this->article['body'],
                     'url' => $this->article['url'],
                     'source_title' => $this->article['source']['title'],
                     'image' => $this->processImage($this->article['image']),
