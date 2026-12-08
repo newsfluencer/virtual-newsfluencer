@@ -4,8 +4,7 @@ import styles from "./AiMelding.module.css";
 export default function AiMelding() {
   return (
     <p className={styles.aimelding}>
-      <span aria-hidden="true">🤖</span> Deze tekst is misschien met AI
-      makkelijker gemaakt.
+      Deze tekst is misschien met AI makkelijker gemaakt.
     </p>
   );
 }
