@@ -9,7 +9,7 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 #[Signature('process:articles')]
-#[Description('Command description')]
+#[Description('Inserts articles from the API and simplifies them with AI')]
 class ProcessArticles extends Command
 {
     /**
