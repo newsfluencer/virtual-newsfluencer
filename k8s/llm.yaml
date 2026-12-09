@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: llm
+  name: llm
+  namespace: newsfluencer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llm
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app: llm
+    spec:
+      containers:
+      - image: ghcr.io/newsfluencer/nieuwsfluencer-llm:latest
+        name: nieuwsfluencer-llm
+        envFrom:
+        - secretRef:
+            name: env-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm
+  namespace: newsfluencer
+  labels:
+    app: llm
+spec:
+  ports:
+  - name: ollama-port
+    port: 11434
+    protocol: TCP
+    targetPort: 11434
+  selector:
+    app: llm
+  type: ClusterIP
+
