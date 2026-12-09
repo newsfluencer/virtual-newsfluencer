@@ -22,7 +22,8 @@ spec:
   selector:
     matchLabels:
       app: database
-  strategy: {}
+  strategy:
+    type: Recreate
   template:
     metadata:
       labels:
