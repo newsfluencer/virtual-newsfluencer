@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: frontend
+  name: frontend
+  namespace: newsfluencer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - image: ghcr.io/newsfluencer/nieuwsfluencer-frontend:latest
+        name: nieuwsfluencer-frontend
+        envFrom:
+        - secretRef:
+            name: env-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: newsfluencer
+  labels:
+    app: frontend
+spec:
+  ports:
+  - name: frontend-port
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: frontend
+  type: ClusterIP
+
