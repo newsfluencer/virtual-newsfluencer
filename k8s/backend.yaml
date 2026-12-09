@@ -44,4 +44,21 @@ spec:
       - name: backend-storage
         persistentVolumeClaim:
           claimName: backend-storage
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: newsfluencer
+  labels:
+    app: backend
+spec:
+  ports:
+  - name: backend-port
+    port: 8000
+    protocol: TCP
+    targetPort: 8000
+  selector:
+    app: backend
+  type: ClusterIP
 
