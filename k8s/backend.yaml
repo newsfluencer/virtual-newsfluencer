@@ -23,7 +23,7 @@ spec:
     matchLabels:
       app: backend
   strategy:
-    type: Recreate
+    type: RollingUpdate
     rollingUpdate:
       maxUnavailable: 1
   template:
@@ -34,25 +34,12 @@ spec:
       containers:
       - image: ghcr.io/newsfluencer/nieuwsfluencer-backend:latest
         name: nieuwsfluencer-backend
-        env:
-        - name: POSTGRES_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: env-secret
-              key: DB_PASSWORD
-        - name: POSTGRES_USER
-          valueFrom:
-            secretKeyRef:
-              name: env-secret
-              key: DB_USERNAME
-        - name: POSTGRES_DB
-          valueFrom:
-            secretKeyRef:
-              name: env-secret
-              key: DB_DATABASE
+        envFrom:
+        - secretRef:
+            name: env-secret 
         volumeMounts:
-        - name: database
-          mountPath: /var/lib/postgresql/data
+        - name: backend-storage
+          mountPath: /var/www/html/storage
       volumes:
       - name: backend-storage
         persistentVolumeClaim:
