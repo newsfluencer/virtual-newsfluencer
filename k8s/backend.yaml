@@ -36,7 +36,7 @@ spec:
         name: nieuwsfluencer-backend
         envFrom:
         - secretRef:
-            name: env-secret 
+            name: env-secret
         volumeMounts:
         - name: backend-storage
           mountPath: /var/www/html/storage
