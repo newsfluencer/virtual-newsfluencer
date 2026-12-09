@@ -56,4 +56,20 @@ spec:
         persistentVolumeClaim:
           claimName: database-data
 ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: database
+  namespace: newsfluencer
+  labels:
+    app: database
+spec:
+  ports:
+  - name: postgres
+    port: 5432
+    protocol: TCP
+    targetPort: 5432
+  selector:
+    app: database
+  type: ClusterIP
 
