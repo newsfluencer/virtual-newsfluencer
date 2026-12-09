@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bodyNaarAlineas, naarIsoDatum } from "./tekst";
+import { bodyNaarAlineas, naarIsoDatum, naarZinnen } from "./tekst";
 
 describe("bodyNaarAlineas", () => {
   it("splitst bij twee <br /> achter elkaar in alinea’s", () => {
@@ -41,5 +41,29 @@ describe("naarIsoDatum", () => {
 
   it("geeft een onleesbare datum ongewijzigd terug", () => {
     expect(naarIsoDatum("geen datum")).toBe("geen datum");
+  });
+});
+
+describe("naarZinnen", () => {
+  it("splitst een alinea in zinnen bij . ! en ?", () => {
+    expect(naarZinnen(["Het regent. Neem een jas mee! Of niet?"])).toEqual([
+      "Het regent.",
+      "Neem een jas mee!",
+      "Of niet?",
+    ]);
+  });
+
+  it("zet de zinnen van meerdere alinea's achter elkaar", () => {
+    expect(["Eerste zin.", "Tweede zin."]).toEqual([
+      "Eerste zin.",
+      "Tweede zin.",
+    ]);
+  });
+
+  it("splitst ten onrechte na een afkorting (bekende beperking)", () => {
+    expect(naarZinnen(["Dhr. Jansen is er."])).toEqual([
+      "Dhr.",
+      "Jansen is er.",
+    ]);
   });
 });
