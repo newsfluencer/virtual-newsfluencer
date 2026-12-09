@@ -22,9 +22,6 @@ spec:
       containers:
       - image: ghcr.io/newsfluencer/nieuwsfluencer-llm:latest
         name: nieuwsfluencer-llm
-        envFrom:
-        - secretRef:
-            name: env-secret
 ---
 apiVersion: v1
 kind: Service
