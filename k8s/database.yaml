@@ -36,17 +36,17 @@ spec:
         - name: POSTGRES_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: newsfluencer-env
+              name: env-secret
               key: DB_PASSWORD
         - name: POSTGRES_USER
           valueFrom:
             secretKeyRef:
-              name: newsfluencer-env
+              name: env-secret
               key: DB_USERNAME
         - name: POSTGRES_DB
           valueFrom:
             secretKeyRef:
-              name: newsfluencer-env
+              name: env-secret
               key: DB_DATABASE
         volumeMounts:
         - name: database
