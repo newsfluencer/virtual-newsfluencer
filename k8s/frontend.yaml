@@ -20,9 +20,27 @@ spec:
       containers:
       - image: ghcr.io/newsfluencer/nieuwsfluencer-frontend:latest
         name: nieuwsfluencer-frontend
-        envFrom:
-        - secretRef:
-            name: env-secret
+        env:
+        - name: NEXT_PUBLIC_API_URL
+          valueFrom:
+            secretKeyRef:
+              name: env-secret
+              key: NEXT_PUBLIC_API_URL
+        - name: NEXT_TELEMETRY_DISABLED
+          valueFrom:
+            secretKeyRef:
+              name: env-secret
+              key: NEXT_TELEMETRY_DISABLED
+        - name: API_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: env-secret
+              key: API_ACCESS_KEY
+        - name: BACKEND_URL
+          valueFrom:
+            secretKeyRef:
+              name: env-secret
+              key: BACKEND_URL
 ---
 apiVersion: v1
 kind: Service
