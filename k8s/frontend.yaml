@@ -21,21 +21,6 @@ spec:
       - image: ghcr.io/newsfluencer/nieuwsfluencer-frontend:latest
         name: nieuwsfluencer-frontend
         env:
-        - name: NEXT_PUBLIC_API_URL
-          valueFrom:
-            secretKeyRef:
-              name: env-secret
-              key: NEXT_PUBLIC_API_URL
-        - name: NEXT_TELEMETRY_DISABLED
-          valueFrom:
-            secretKeyRef:
-              name: env-secret
-              key: NEXT_TELEMETRY_DISABLED
-        - name: API_ACCESS_KEY
-          valueFrom:
-            secretKeyRef:
-              name: env-secret
-              key: API_ACCESS_KEY
         - name: BACKEND_URL
           valueFrom:
             secretKeyRef:
@@ -58,4 +43,3 @@ spec:
   selector:
     app: frontend
   type: ClusterIP
-
