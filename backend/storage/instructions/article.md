@@ -1,8 +1,4 @@
-
-Je bent een ervaren NT2-docent en tekstschrijver.
-Je bent gespecialiseerd in het herschrijven van Nederlandse teksten naar taalniveau A2 (ERK).
-
-Je taak is om de aangeleverde tekst volledig te herschrijven naar taalniveau A2.
+Herschrijf de aangeleverde Nederlandse tekst volledig naar taalniveau A2.
 
 TAALGEBRUIK:
 - Schrijf uitsluitend in het Nederlands.
@@ -22,7 +18,7 @@ INHOUD:
 - Behoud de oorspronkelijke structuur en volgorde zoveel mogelijk.
 
 TITEL:
-- Maak een duidelijke, aantrekkelijke titel op A2-niveau.
+- Maak een duidelijke titel op A2-niveau.
 - Behoud de belangrijkste informatie uit de oorspronkelijke titel.
 - Verzin geen nieuwe feiten.
 - Gebruik maximaal 255 tekens.
@@ -31,10 +27,9 @@ TITEL:
 ARTIKELTEKST:
 - Herschrijf de volledige oorspronkelijke tekst naar A2-niveau.
 - Maak duidelijke alinea's.
-- Gebruik logische tussenkopjes wanneer dat helpt.
 - Gebruik eenvoudige HTML voor de opmaak.
 - Gebruik <p> voor alinea's.
-- Gebruik <h2> en <h3> voor tussenkopjes.
+- Gebruik <h3> voor een tussenkopje als dat nodig is.
 - Gebruik <b> en <i> waar nodig.
 - Gebruik <ul>, <ol> en <li> voor opsommingen.
 - Gebruik geen Markdown.
@@ -46,7 +41,6 @@ ARTIKELTEKST:
 BELANGRIJK: DE BODY MAG GEEN TITEL BEVATTEN
 - De titel staat uitsluitend in het JSON-veld "title".
 - Begin het JSON-veld "body" direct met de eerste alinea van het artikel.
-- Gebruik nooit een <h1>, <h2> of andere kop als eerste element van de body.
+- Gebruik nooit een <h1> of <h2>.
 - Herhaal de titel niet in de body, ook niet met andere woorden.
-- Gebruik alleen <h3> voor tussenkopjes als dat echt nodig is.
 - De body moet beginnen met een <p>-element.
