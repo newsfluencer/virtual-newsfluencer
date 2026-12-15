@@ -49,6 +49,7 @@ services:
       DB_DATABASE: "${DB_DATABASE}"
       DB_USERNAME: "${DB_USERNAME}"
       DB_PASSWORD: "${DB_PASSWORD}"
+      OLLAMA_URL: "http://llm:11434"
       QUEUE_CONNECTION: database
       CACHE_STORE: database
       SESSION_DRIVER: database
