@@ -17,6 +17,16 @@ describe("haalBerichtenOp", () => {
       expect(bericht.bron.url).toMatch(/^https:\/\//);
     }
   });
+
+  it("gebruikt een volledige bronlink ongewijzigd (FR-03)", async () => {
+    const bericht = await haalBerichtOp(1);
+    expect(bericht?.bron.url).toBe("https://nos.nl/artikel/1");
+  });
+
+  it("vult https:// aan als een oud artikel alleen het domein heeft", async () => {
+    const bericht = await haalBerichtOp(3);
+    expect(bericht?.bron.url).toBe("https://nos.nl");
+  });
 });
 
 describe("haalBerichtOp", () => {

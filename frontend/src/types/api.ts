@@ -10,10 +10,14 @@ export interface ApiArtikel {
   title: string;
   /** Tekst met <br /> als regeleinde; twee <br /> achter elkaar = nieuwe alinea */
   body: string;
-  /** Domein van de bron, bijv. "nos.nl" (nog geen link naar het artikel zelf) */
-  source_uri: string;
+  /** Link  naar het oorspronkelijke artikel (bij oude artikelen alleen het domein, bijv. "NOS.nl") */
+  url: string;
   /** Naam van de bron, bijv. "NOS" */
   source_title: string;
+  /** Originele titel; null bij oude artikelen */
+  original_title: string | null;
+  /** Originele tekst; null bij oude artikelen */
+  original_body: string | null;
   /** Pad naar de afbeelding; geeft nu nog "1" terug (fout in de backend) */
   image: string | null;
   /** "2026-11-30 15:03:33", zonder tijdzone */

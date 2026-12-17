@@ -44,8 +44,10 @@ function naarBericht(artikel: ApiArtikel): Bericht {
     alineas: bodyNaarAlineas(artikel.body),
     bron: {
       naam: artikel.source_title,
-      // Tijdelijk: de API levert alleen het domein, nog geen link naar het artikel zelf
-      url: `https://${artikel.source_uri}`,
+      // Oude artikelen hebben alleen het domein (bijv. "nos.nl"); vul dan https:// aan
+      url: artikel.url.startsWith("http")
+        ? artikel.url
+        : `https://${artikel.url}`,
     },
     gepubliceerdOp: naarIsoDatum(artikel.published_at),
     // Afbeelding pas gebruiken als de backend een geldig pad teruggeeft
