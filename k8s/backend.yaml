@@ -32,7 +32,7 @@ spec:
         app: backend
     spec:
       containers:
-      - image: ghcr.io/newsfluencer/nieuwsfluencer-backend:latest # {"$imagepolicy": "flux-system:backend"}
+      - image: ghcr.io/newsfluencer/nieuwsfluencer-backend:main-3614b567d07624517f3620c7edc8cc5f4aa8910f-23 # {"$imagepolicy": "flux-system:backend"}
         name: nieuwsfluencer-backend
         readinessProbe:
           httpGet:
@@ -77,4 +77,3 @@ spec:
   selector:
     app: backend
   type: ClusterIP
-
