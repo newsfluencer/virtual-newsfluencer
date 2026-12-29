@@ -12,6 +12,7 @@
 import type { ApiArtikel, ApiItem, ApiLijst } from "@/types/api";
 import type { Bericht } from "@/types/bericht";
 import { bodyNaarAlineas, naarIsoDatum } from "@/lib/utils/tekst";
+import { afbeeldingUrl } from "@/lib/utils/afbeelding";
 import mockArtikelen from "@/lib/data/artikelen.json";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -50,7 +51,7 @@ function naarBericht(artikel: ApiArtikel): Bericht {
         : `https://${artikel.url}`,
     },
     gepubliceerdOp: naarIsoDatum(artikel.published_at),
-    // Afbeelding pas gebruiken als de backend een geldig pad teruggeeft
+    afbeelding: afbeeldingUrl(artikel.image),
   };
 }
 

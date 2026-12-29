@@ -18,7 +18,7 @@ export interface ApiArtikel {
   original_title: string | null;
   /** Originele tekst; null bij oude artikelen */
   original_body: string | null;
-  /** Pad naar de afbeelding; geeft nu nog "1" terug (fout in de backend) */
+  /** Bestandsnaam van de afbeelding, bijv. "foto.jpg"; bij oude artikelen "1" */
   image: string | null;
   /** "2026-11-30 15:03:33", zonder tijdzone */
   published_at: string;
