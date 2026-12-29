@@ -24,6 +24,20 @@ describe("bodyNaarAlineas", () => {
       "Tekst",
     ]);
   });
+
+  it("maakt van elke <p> een alinea", () => {
+    expect(
+      bodyNaarAlineas("<p>Eerste alinea.</p>\n<p>Tweede alinea.</p>"),
+    ).toEqual(["Eerste alinea.", "Tweede alinea."]);
+  });
+
+  it("maakt van een tussenkopje en elk lijstpunt een eigen regel", () => {
+    expect(
+      bodyNaarAlineas(
+        "<h3>Kopje</h3><ul><li>Een</li><li>Twee</li></ul><p>Slot</p>",
+      ),
+    ).toEqual(["Kopje", "Een", "Twee", "Slot"]);
+  });
 });
 
 describe("naarIsoDatum", () => {
