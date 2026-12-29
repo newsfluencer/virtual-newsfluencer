@@ -32,7 +32,7 @@ spec:
         app: backend
     spec:
       containers:
-      - image: ghcr.io/newsfluencer/nieuwsfluencer-backend:latest
+      - image: ghcr.io/newsfluencer/nieuwsfluencer-backend:latest # {"$imagepolicy": "flux-system:backend"}
         name: nieuwsfluencer-backend
         readinessProbe:
           httpGet:

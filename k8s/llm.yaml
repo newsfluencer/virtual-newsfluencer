@@ -20,11 +20,11 @@ spec:
         app: llm
     spec:
       containers:
-      - image: ghcr.io/newsfluencer/nieuwsfluencer-llm:latest
+      - image: ghcr.io/newsfluencer/nieuwsfluencer-llm:latest # {"$imagepolicy": "flux-system:llm"}
         name: nieuwsfluencer-llm
         readinessProbe:
           httpGet:
-            path: /api/tags
+            path: /
             port: 11434
             scheme: HTTP
           initialDelaySeconds: 30
