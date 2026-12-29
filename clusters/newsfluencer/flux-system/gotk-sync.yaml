@@ -8,7 +8,7 @@ metadata:
 spec:
   interval: 1m0s
   ref:
-    branch: 78-INFR-Kubernetes
+    branch: infr
   secretRef:
     name: flux-system
   url: https://github.com/newsfluencer/virtual-newsfluencer.git
