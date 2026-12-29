@@ -4,6 +4,7 @@
   --kleur-tekst: #404040; /* donkergrijs, contrast ca. 12:1 */
   --kleur-markering: rgb(255 255 73 /35%); /* moeilijke woorden */
   --kleur-bediening: #595959; /* afspeelknoppen grijs, zie ontwerp */
+  --kleur-accent: #e8650e; /* knoppen instellingen, oranje, zie ontwerp */
 
   /* Tekst */
   --font-basis: var(--font-roboto), system-ui, sans-serif;

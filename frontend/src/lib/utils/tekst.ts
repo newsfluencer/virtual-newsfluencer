@@ -25,3 +25,14 @@ export function naarIsoDatum(datum: string): string {
   const resultaat = new Date(iso);
   return Number.isNaN(resultaat.getTime()) ? datum : resultaat.toISOString();
 }
+
+/**
+ * Splitst alinea's in losse zinnen, voor het voorlezen (FR-04) en later bijwijzen (FR-21).
+ * Een zin eindigt op . ! of ? gevolgd door een spatie.
+ */
+export function naarZinnen(alineas: string[]): string[] {
+  return alineas
+    .flatMap((alinea) => alinea.split(/(?<=[.!?])\s+/))
+    .map((zin) => zin.trim())
+    .filter((zin) => zin.length > 0);
+}

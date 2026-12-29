@@ -4,3 +4,9 @@
 .env.backup
 .env.production
 Thumbs.db
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/node_modules/
+frontend/next-env.d.ts

@@ -1,0 +1,29 @@
+.kaart {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.titel {
+  font-size: 1rem;
+  margin: 0 0 0.25rem;
+}
+
+.titel a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  min-height: var(--aanraakdoel-min);
+}
+
+.titel a:hover,
+.titel a:focus-visible {
+  text-decoration: underline;
+}
+
+.foto {
+  flex-shrink: 0;
+  object-fit: cover;
+}

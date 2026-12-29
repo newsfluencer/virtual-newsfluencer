@@ -1,0 +1,24 @@
+<svg width="570" height="556" viewBox="0 0 570 556" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<path d="M457 1H113C51.1441 1 1 51.1441 1 113V443C1 504.856 51.1441 555 113 555H457C518.856 555 569 504.856 569 443V113C569 51.1441 518.856 1 457 1Z" fill="url(#paint0_linear_383_135)" stroke-width="2" stroke="#3A404B"/>
+<path d="M56.5 139.5H123L203 348L289 78H357L229 434H181L56.5 139.5Z" fill="white" stroke-width="16" stroke-linejoin="round" stroke="white"/>
+<use xlink:href="#stroke0_383_135" fill="url(#paint1_linear_383_135)"/>
+<mask id="stroke1_383_135" fill="white">
+<use xlink:href="#stroke0_383_135"/>
+</mask>
+<path d="M264 249C264 239.667 268.667 235 278 235H326C335.333 235 342.667 239 348 247L436 377V142C436 132.667 440.667 128 450 128H500C509.333 128 514 132.667 514 142V487C514 496.333 509.333 501 500 501H458C448.667 501 441.333 497 436 489L342 351V487C342 496.333 337.333 501 328 501H278C268.667 501 264 496.333 264 487V249Z" stroke-width="2" stroke="url(#paint2_linear_383_135)" mask="url(#stroke1_383_135)"/>
+<defs>
+<linearGradient id="paint0_linear_383_135" x1="1" y1="1" x2="1" y2="555" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2C313B"/>
+<stop offset="1" stop-color="#232832"/>
+</linearGradient>
+<linearGradient id="paint1_linear_383_135" x1="262" y1="223" x2="575.328" y2="372.26" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF7F1E"/>
+<stop offset="1" stop-color="#F2550C"/>
+</linearGradient>
+<linearGradient id="paint2_linear_383_135" x1="389" y1="128" x2="389" y2="501" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFEBDD"/>
+<stop offset="1" stop-color="#C66D30"/>
+</linearGradient>
+<path id="stroke0_383_135" d="M264 249C264 239.667 268.667 235 278 235H326C335.333 235 342.667 239 348 247L436 377V142C436 132.667 440.667 128 450 128H500C509.333 128 514 132.667 514 142V487C514 496.333 509.333 501 500 501H458C448.667 501 441.333 497 436 489L342 351V487C342 496.333 337.333 501 328 501H278C268.667 501 264 496.333 264 487V249Z"/>
+</defs>
+</svg>

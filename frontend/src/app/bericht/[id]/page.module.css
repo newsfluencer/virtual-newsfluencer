@@ -1,0 +1,17 @@
+.foto {
+  aspect-ratio: 4 / 3;
+  position: relative;
+}
+
+.fotoimg {
+  object-fit: cover;
+}
+
+.inhoud {
+  padding: 0 1rem;
+}
+
+.titel {
+  font-size: 1.375rem;
+  margin: 0.5rem 0;
+}
