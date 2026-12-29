@@ -5,7 +5,7 @@
  */
 export function bodyNaarAlineas(body: string): string[] {
   return body
-    .split(/(?:<br\s*\/?>\s*){2,}/i)
+    .split(/<\/(?:p|h3|li)>|(?:<br\s*\/?>\s*){2,}/i)
     .map((alinea) =>
       alinea
         .replace(/<br\s*\/?>/gi, " ")
