@@ -7,6 +7,7 @@ import { haalBerichtenOp, haalBerichtOp } from "@/lib/api/berichten";
 import { fotoVan } from "@/lib/utils/afbeelding";
 import styles from "./page.module.css";
 import Voorleesspeler from "@/components/voorlezen/Voorleesspeler";
+import VraagInvoer from "@/components/vragen/VraagInvoer";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -53,6 +54,7 @@ export default async function BerichtPagina({ params }: Props) {
           <p key={index}>{alinea}</p>
         ))}
         <BronVermelding bron={bericht.bron} />
+        <VraagInvoer />
       </div>
       <Voorleesspeler tekst={[bericht.titel, ...tekst]} />
     </main>
