@@ -18,7 +18,7 @@ spec:
         app: frontend
     spec:
       containers:
-      - image: ghcr.io/newsfluencer/nieuwsfluencer-frontend:main-3614b567d07624517f3620c7edc8cc5f4aa8910f-18 # {"$imagepolicy": "flux-system:frontend"}
+      - image: ghcr.io/newsfluencer/nieuwsfluencer-frontend:main-727e4c05cb8fd41e20e0d131892fe5dc389e488c-21 # {"$imagepolicy": "flux-system:frontend"}
         name: nieuwsfluencer-frontend
         readinessProbe:
           httpGet:

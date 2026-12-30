@@ -20,7 +20,7 @@ spec:
         app: llm
     spec:
       containers:
-      - image: ghcr.io/newsfluencer/nieuwsfluencer-llm:latest # {"$imagepolicy": "flux-system:llm"}
+      - image: ghcr.io/newsfluencer/nieuwsfluencer-llm:main-727e4c05cb8fd41e20e0d131892fe5dc389e488c-5 # {"$imagepolicy": "flux-system:llm"}
         name: nieuwsfluencer-llm
         readinessProbe:
           httpGet:
@@ -55,4 +55,3 @@ spec:
   selector:
     app: llm
   type: ClusterIP
-
