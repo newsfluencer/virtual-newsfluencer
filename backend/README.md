@@ -76,6 +76,18 @@ Needs `NEWS_API_KEY` and a running `queue:work`.
 
 - `php artisan process:articles` fetches articles and queues them for saving.
 
+## Testing
+
+The backend uses Pest. Unit tests live in `tests/Unit`. They use SQLite in memory, so Postgres does not need to be running.
+
+1. Install dependencies with `composer install` if `vendor/` is missing
+2. Run the unit tests: `php artisan test --testsuite=Unit`
+3. Run every test, including the health check: `php artisan test`
+4. Run one file: `php artisan test tests/Unit/Services/NewsTest.php`
+5. Run tests whose name matches a phrase: `php artisan test --filter="api key"`
+
+With Docker, put `docker compose -f docker-compose.dev.yml exec app` in front of the `php artisan ...` command.
+
 ## Connecting the frontend
 
 1. Base URL: `http://localhost:8080` (Docker) or `http://127.0.0.1:8000`

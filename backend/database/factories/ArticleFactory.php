@@ -2,11 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Models\Model;
+use App\Models\Article;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<Model>
+ * @extends Factory<Article>
  */
 class ArticleFactory extends Factory
 {
@@ -20,8 +20,10 @@ class ArticleFactory extends Factory
         return [
             'title' => $this->faker->sentence(),
             'body' => $this->faker->paragraphs(5, true),
-            'source_uri' => $this->faker->url(),
-            'source_title' => $this->faker->company(),
+            'original_title' => $this->faker->sentence(),
+            'original_body' => $this->faker->paragraphs(5, true),
+            'url' => $this->faker->url(),
+            'source_title' => $this->faker->sentence(),
             'image' => $this->faker->imageUrl(),
             'published_at' => $this->faker->date(),
         ];
