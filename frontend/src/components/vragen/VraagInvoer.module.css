@@ -1,11 +1,29 @@
 .form {
-}
-
-.label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative; /* de knop richt zich naar het formulier */
+  gap: 0.5rem;
 }
 
 .input {
+  border: solid 1px var(--kleur-rand);
+  border-radius: 0.3rem;
+  min-height: 2rem;
+  width: 100%;
+  max-width: 58rem;
+  padding: 1rem;
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: var(--kleur-bediening);
+  opacity: 1;
 }
 
 .knop {
+  position: absolute;
+  right: 18rem;
+  top: 50%;
+  transform: translateY(-50%); /* precies in het midden */
 }
