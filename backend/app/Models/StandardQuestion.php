@@ -2,15 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Fillable(['article_id', 'question', 'answer'])]
 class StandardQuestion extends Model
 {
-    /**
-     * @return BelongsTo
-     */
     public function article(): BelongsTo
     {
         return $this->belongsTo(Article::class);

@@ -1,5 +1,6 @@
 <?php
 
+use App\Facades\ArticleQuestionGenerator;
 use App\Facades\ArticleSimplifier;
 use App\Jobs\ProcessArticle;
 use App\Models\Article;
@@ -69,6 +70,10 @@ it('saves the article and asks the simplifier to rewrite it', function () {
         ->once()
         ->withArgs(fn (Article $article) => $article->title === 'Nieuwe stalling bij het station');
 
+    ArticleQuestionGenerator::shouldReceive('run')
+        ->once()
+        ->withArgs(fn (Article $article) => $article->title === 'Nieuwe stalling bij het station');
+
     (new ProcessArticle(articlePayload($path)))->handle();
 
     $article = Article::query()->first();
@@ -96,6 +101,7 @@ it('updates an existing article with the same title', function () {
     ]);
 
     ArticleSimplifier::shouldReceive('run')->once();
+    ArticleQuestionGenerator::shouldReceive('run')->once();
 
     (new ProcessArticle(articlePayload($path)))->handle();
 
@@ -115,8 +121,26 @@ it('does not keep the article when rewriting fails', function () {
         ->once()
         ->andThrow(new RuntimeException('rewrite failed'));
 
+    ArticleQuestionGenerator::shouldReceive('run')->never();
+
     expect(fn () => (new ProcessArticle(articlePayload($path)))->handle())
         ->toThrow(RuntimeException::class, 'rewrite failed');
+
+    expect(Article::query()->count())->toBe(0);
+    unlink($path);
+});
+
+it('does not keep the article when question generation fails', function () {
+    Storage::fake('article_images');
+    $path = localImage('jpg');
+
+    ArticleSimplifier::shouldReceive('run')->once();
+    ArticleQuestionGenerator::shouldReceive('run')
+        ->once()
+        ->andThrow(new RuntimeException('questions failed'));
+
+    expect(fn () => (new ProcessArticle(articlePayload($path)))->handle())
+        ->toThrow(RuntimeException::class, 'questions failed');
 
     expect(Article::query()->count())->toBe(0);
     unlink($path);

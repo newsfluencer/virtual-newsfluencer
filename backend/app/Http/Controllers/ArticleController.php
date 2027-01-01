@@ -9,11 +9,11 @@ class ArticleController extends Controller
 {
     public function index()
     {
-        return ArticleResource::collection(Article::all());
+        return ArticleResource::collection(Article::with('standardQuestions')->get());
     }
 
     public function show(Article $article)
     {
-        return new ArticleResource($article);
+        return new ArticleResource($article->load('standardQuestions'));
     }
 }
