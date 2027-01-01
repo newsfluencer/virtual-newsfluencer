@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Facades\ArticleQuestionGenerator;
 use App\Facades\ArticleSimplifier;
 use App\Models\Article;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -26,7 +27,6 @@ class ProcessArticle implements ShouldQueue
     }
 
     /**
-     * @return void
      * @throws Throwable
      */
     public function handle(): void
@@ -47,20 +47,20 @@ class ProcessArticle implements ShouldQueue
             );
 
             ArticleSimplifier::run($article);
+
+            $article->refresh();
+
+            ArticleQuestionGenerator::run($article);
         });
     }
 
-    /**
-     * @param string $uri
-     * @return string
-     */
     public function processImage(string $uri): string
     {
         $imageContents = file_get_contents($uri);
 
         $extension = pathinfo(parse_url($uri, PHP_URL_PATH), PATHINFO_EXTENSION) ?: 'jpg';
 
-        $imageName = Str::uuid()->toString() . '.' . $extension;
+        $imageName = Str::uuid()->toString().'.'.$extension;
 
         Storage::disk('article_images')->put($imageName, $imageContents);
 
