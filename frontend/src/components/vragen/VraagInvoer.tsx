@@ -15,26 +15,33 @@ export default function VraagInvoer({ berichtId }: Props) {
   const [vraag, setVraag] = useState("");
   const [antwoord, setAntwoord] = useState<Antwoord | null>(null);
   const [bezig, setBezig] = useState(false);
+  const [fout, setFout] = useState(false);
   const antwoordRef = useRef<HTMLDivElement>(null);
 
   // Scrol naar de wachtmelding of het antwoord
   useEffect(() => {
-    if (!bezig && !antwoord) return;
+    if (!bezig && !antwoord && !fout) return;
     antwoordRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
     });
-  }, [bezig, antwoord]);
+  }, [bezig, antwoord, fout]);
 
   async function verstuur() {
     if (vraag.trim() === "" || bezig) return; // leeg veld of al bezig: niets doen
 
     setAntwoord(null); // haal het oude antwoord weg (terug naar null)
+    setFout(false);
     setBezig(true); // zet bezig aan
 
-    const resultaat = await stelVraag(berichtId, vraag);
-    setAntwoord(resultaat);
-    setBezig(false); // zet bezig weer uit
+    try {
+      const resultaat = await stelVraag(berichtId, vraag);
+      setAntwoord(resultaat);
+    } catch {
+      setFout(true); // er ging iets mis
+    } finally {
+      setBezig(false); // altijd, ook na een fout
+    }
   }
 
   return (
@@ -65,6 +72,7 @@ export default function VraagInvoer({ berichtId }: Props) {
       </form>
       <div ref={antwoordRef} className={styles.antwoord} role="status">
         {bezig && <p>Even wachten. Ik zoek het antwoord.</p>}
+        {fout && <p>Er ging iets fout. Probeer het nog een keer.</p>}
         {antwoord && <p>{antwoord.tekst}</p>}
       </div>
     </>
