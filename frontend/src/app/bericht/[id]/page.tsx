@@ -54,7 +54,7 @@ export default async function BerichtPagina({ params }: Props) {
           <p key={index}>{alinea}</p>
         ))}
         <BronVermelding bron={bericht.bron} />
-        <VraagInvoer />
+        <VraagInvoer berichtId={bericht.id} />
       </div>
       <Voorleesspeler tekst={[bericht.titel, ...tekst]} />
     </main>

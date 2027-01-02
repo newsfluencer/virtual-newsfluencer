@@ -15,7 +15,7 @@
 
 .input::placeholder {
   color: var(--kleur-bediening);
-  opacity: 0.6;
+  opacity: 0.8;
 }
 
 .knop {
@@ -23,4 +23,14 @@
   right: 0.5rem;
   top: 50%;
   transform: translateY(-50%); /* precies in het midden */
+  border: none;
+  background-color: transparent;
+  width: var(--aanraakdoel-min);
+  height: var(--aanraakdoel-min);
+}
+
+.antwoord {
+  max-width: 58rem;
+  margin: 1rem auto;
+  scroll-margin-bottom: 6.5rem; /* ruimte voor de afspeelknop */
 }
